@@ -1,0 +1,14 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+target
+**/node_modules
+web/.next
+web/out
+npm/dist
+vscode/wasm
+contracts/target
+contracts/.anchor
+live
+.env
+.env.*
+*-keypair.json
+id.json

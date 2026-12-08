@@ -1,0 +1,24 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "tidemark-cli"
+description = "Command-line front end for Tidemark"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "tidemark"
+path = "src/main.rs"
+
+[dependencies]
+tidemark-core = { workspace = true, features = ["net"] }
+anyhow.workspace = true
+clap.workspace = true
+ed25519-dalek.workspace = true
+serde_json.workspace = true
+tungstenite = { version = "=0.30.0", default-features = false, features = ["handshake", "rustls-tls-webpki-roots"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+landlock = "0.4.7"
+rlimit = "0.11.0"
